@@ -17,33 +17,33 @@ namespace Forte.Web.React;
 public static class HtmlHelperExtensions
 {
 #if NET48
-    public static IHtmlString React<T>(this HtmlHelper _, string componentName, T props, object? globalData = null)
+    public static IHtmlString React<T>(this HtmlHelper _, string componentName, T props, object? globalData = null, ContainerOptions? container = null)
     {
         var reactService = DependencyResolver.Current.GetService<IReactService>();
-        var renderedComponent = reactService.RenderToStringAsync(componentName, props, globalData: globalData)
+        var renderedComponent = reactService.RenderToStringAsync(componentName, props, globalData: globalData, container: container)
             .GetAwaiter().GetResult();
 
         return new HtmlString(renderedComponent);
     }
 
-    public static IHtmlString React<TComponent>(this HtmlHelper _, TComponent component, object? globalData = null)
+    public static IHtmlString React<TComponent>(this HtmlHelper _, TComponent component, object? globalData = null, ContainerOptions? container = null)
         where TComponent : IReactComponent
     {
         var reactService = DependencyResolver.Current.GetService<IReactService>();
         var renderedComponent = reactService
-            .RenderToStringAsync(component.Path, null, component.RenderingMode, globalData)
+            .RenderToStringAsync(component.Path, null, component.RenderingMode, globalData, container)
             .GetAwaiter().GetResult();
 
         return new HtmlString(renderedComponent);
     }
 
     public static IHtmlString React<TComponent, TProps>(this HtmlHelper _, TComponent component,
-        object? globalData = null)
+        object? globalData = null, ContainerOptions? container = null)
         where TComponent : IReactComponent<TProps> where TProps : IReactComponentProps
     {
         var reactService = DependencyResolver.Current.GetService<IReactService>();
         var renderedComponent = reactService
-            .RenderToStringAsync(component.Path, component.Props, component.RenderingMode, globalData).GetAwaiter()
+            .RenderToStringAsync(component.Path, component.Props, component.RenderingMode, globalData, container).GetAwaiter()
             .GetResult();
 
         return new HtmlString(renderedComponent);
@@ -60,33 +60,33 @@ public static class HtmlHelperExtensions
 
 #if NET6_0_OR_GREATER
     public static async Task<IHtmlContent> ReactAsync<T>(this IHtmlHelper htmlHelper, string componentName, T props,
-        object? globalData = null)
+        object? globalData = null, ContainerOptions? container = null)
     {
         var reactService = htmlHelper.ViewContext.HttpContext.RequestServices.GetRequiredService<IReactService>();
 
         return new HtmlString(
-            await reactService.RenderToStringAsync(componentName, props, globalData: globalData));
+            await reactService.RenderToStringAsync(componentName, props, globalData: globalData, container: container));
     }
 
     public static async Task<IHtmlContent> ReactAsync<TComponent>(this IHtmlHelper htmlHelper, TComponent component,
-        object? globalData = null)
+        object? globalData = null, ContainerOptions? container = null)
         where TComponent : IReactComponent
     {
         var reactService = htmlHelper.ViewContext.HttpContext.RequestServices.GetRequiredService<IReactService>();
 
         return new HtmlString(
-            await reactService.RenderToStringAsync(component.Path, null, component.RenderingMode, globalData));
+            await reactService.RenderToStringAsync(component.Path, null, component.RenderingMode, globalData, container));
     }
 
     public static async Task<IHtmlContent> ReactAsync<TComponent, TProps>(this IHtmlHelper htmlHelper,
-        TComponent component, object? globalData =
-            null) where TComponent : IReactComponent<TProps> where TProps : IReactComponentProps
+        TComponent component, object? globalData = null, ContainerOptions? container = null)
+        where TComponent : IReactComponent<TProps> where TProps : IReactComponentProps
     {
         var reactService = htmlHelper.ViewContext.HttpContext.RequestServices.GetRequiredService<IReactService>();
 
         return new HtmlString(
             await reactService.RenderToStringAsync(component.Path, component.Props, component.RenderingMode,
-                globalData));
+                globalData, container));
     }
 
     public static IHtmlContent InitJavascript(this IHtmlHelper htmlHelper)
