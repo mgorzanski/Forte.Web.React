@@ -19,10 +19,17 @@ public interface IReactService
     Task RenderAsync(TextWriter writer, string componentName, object? props = null, RenderOptions? options = null);
 
     Task<string> RenderToStringAsync(string componentName, object? props = null,
-        RenderingMode renderingMode = RenderingMode.ClientAndServer, object? globalData = null, ContainerOptions? container = null);
+        RenderingMode renderingMode = RenderingMode.ClientAndServer, object? globalData = null);
 }
 
-public class ReactService : IReactService
+public interface IReactContainerRenderer
+{
+    Task<string> RenderToStringAsync(string componentName, object? props = null,
+        RenderingMode renderingMode = RenderingMode.ClientAndServer, object? globalData = null,
+        ContainerOptions? container = null);
+}
+
+public class ReactService : IReactService, IReactContainerRenderer
 {
     private List<Component> Components { get; } = new();
 
@@ -110,6 +117,9 @@ public class ReactService : IReactService
         return result!;
     }
 
+    public Task<string> RenderToStringAsync(string componentName, object? props,
+        RenderingMode renderingMode, object? globalData)
+        => RenderToStringAsync(componentName, props, renderingMode, globalData, null);
 
     public async Task<string> RenderToStringAsync(string componentName, object? props = null,
         RenderingMode renderingMode = RenderingMode.ClientAndServer, object? globalData = null, ContainerOptions? container = null)
@@ -268,8 +278,8 @@ public class ReactService : IReactService
     
     private void Register(Component component)
     {
-        if (Components.Any(x => x.ContainerId == component.ContainerId))
-            throw new InvalidOperationException($"Duplicate container id '{component.ContainerId}'.");
+        if (component.ContainerOptions?.Id != null && Components.Any(x => x.ContainerId == component.ContainerOptions.Id))
+            throw new InvalidOperationException($"Duplicate container id '{component.ContainerOptions.Id}'.");
         Components.Add(component);
     }
 
@@ -286,8 +296,16 @@ public class RenderOptions
     {
     }
     
+    public RenderOptions(bool serverOnly, bool enableStreaming) : this(serverOnly, enableStreaming, null)
+    {
+    }
+    
     public RenderOptions(bool serverOnly, bool enableStreaming = true, ContainerOptions? container = null) : this(
         serverOnly ? RenderingMode.Server : RenderingMode.ClientAndServer, enableStreaming, container)
+    {
+    }
+    
+    public RenderOptions(RenderingMode renderingMode, bool enableStreaming) : this(renderingMode, enableStreaming, null)
     {
     }
     
