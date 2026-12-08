@@ -19,17 +19,11 @@ public interface IReactService
     Task RenderAsync(TextWriter writer, string componentName, object? props = null, RenderOptions? options = null);
 
     Task<string> RenderToStringAsync(string componentName, object? props = null,
-        RenderingMode renderingMode = RenderingMode.ClientAndServer, object? globalData = null);
-}
-
-public interface IReactContainerRenderer
-{
-    Task<string> RenderToStringAsync(string componentName, object? props = null,
         RenderingMode renderingMode = RenderingMode.ClientAndServer, object? globalData = null,
         ContainerOptions? container = null);
 }
 
-public class ReactService : IReactService, IReactContainerRenderer
+public class ReactService : IReactService
 {
     private List<Component> Components { get; } = new();
 
@@ -116,10 +110,6 @@ public class ReactService : IReactService, IReactContainerRenderer
 
         return result!;
     }
-
-    public Task<string> RenderToStringAsync(string componentName, object? props,
-        RenderingMode renderingMode, object? globalData)
-        => RenderToStringAsync(componentName, props, renderingMode, globalData, null);
 
     public async Task<string> RenderToStringAsync(string componentName, object? props = null,
         RenderingMode renderingMode = RenderingMode.ClientAndServer, object? globalData = null, ContainerOptions? container = null)
@@ -296,16 +286,8 @@ public class RenderOptions
     {
     }
     
-    public RenderOptions(bool serverOnly, bool enableStreaming) : this(serverOnly, enableStreaming, null)
-    {
-    }
-    
     public RenderOptions(bool serverOnly, bool enableStreaming = true, ContainerOptions? container = null) : this(
         serverOnly ? RenderingMode.Server : RenderingMode.ClientAndServer, enableStreaming, container)
-    {
-    }
-    
-    public RenderOptions(RenderingMode renderingMode, bool enableStreaming) : this(renderingMode, enableStreaming, null)
     {
     }
     
