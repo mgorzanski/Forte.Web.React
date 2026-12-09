@@ -276,7 +276,7 @@ public class ReactService : IReactService
     private static string OpenContainerTag(Component component)
     {
         var className = component.ContainerOptions?.ClassName != null ? $" class=\"{WebUtility.HtmlEncode(component.ContainerOptions.ClassName)}\"" : "";
-        return $"<div id=\"{component.ContainerId}\"{className} {ContainerAttribute}>";
+        return $"<div id=\"{component.ContainerId}\"{className} {ContainerAttribute}=\"{WebUtility.HtmlEncode(component.Path)}\">";
     }
 }
 
