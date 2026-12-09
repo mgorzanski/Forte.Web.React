@@ -288,7 +288,7 @@ public class ReactService : IReactService
 
 public class RenderOptions
 {
-    public RenderOptions() : this(RenderingMode.ClientAndServer, true, null)
+    public RenderOptions() : this(RenderingMode.ClientAndServer, true)
     {
     }
     
