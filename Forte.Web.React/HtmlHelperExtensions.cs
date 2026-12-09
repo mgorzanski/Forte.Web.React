@@ -17,7 +17,8 @@ namespace Forte.Web.React;
 public static class HtmlHelperExtensions
 {
 #if NET48
-    public static IHtmlString React<T>(this HtmlHelper _, string componentName, T props, object? globalData = null, ContainerOptions? container = null)
+    public static IHtmlString React<T>(this HtmlHelper _, string componentName, T props, object? globalData = null, 
+        ContainerOptions? container = null)
     {
         var reactService = DependencyResolver.Current.GetService<IReactService>();
         var renderedComponent = reactService.RenderToStringAsync(componentName, props, globalData: globalData, container: container)
@@ -26,7 +27,8 @@ public static class HtmlHelperExtensions
         return new HtmlString(renderedComponent);
     }
 
-    public static IHtmlString React<TComponent>(this HtmlHelper _, TComponent component, object? globalData = null, ContainerOptions? container = null)
+    public static IHtmlString React<TComponent>(this HtmlHelper _, TComponent component, object? globalData = null, 
+        ContainerOptions? container = null)
         where TComponent : IReactComponent
     {
         var reactService = DependencyResolver.Current.GetService<IReactService>();

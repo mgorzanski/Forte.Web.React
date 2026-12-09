@@ -269,13 +269,19 @@ public class ReactService : IReactService
     private void Register(Component component)
     {
         if (Components.Any(x => x.ContainerId == component.ContainerId))
+        {
             throw new InvalidOperationException($"Duplicate container id '{component.ContainerId}'.");
+        }
+
         Components.Add(component);
     }
 
     private static string OpenContainerTag(Component component)
     {
-        var className = component.ContainerOptions?.ClassName != null ? $" class=\"{WebUtility.HtmlEncode(component.ContainerOptions.ClassName)}\"" : "";
+        var className = component.ContainerOptions?.ClassName != null 
+            ? $" class=\"{WebUtility.HtmlEncode(component.ContainerOptions.ClassName)}\"" 
+            : "";
+        
         return $"<div id=\"{component.ContainerId}\"{className} {ContainerAttribute}=\"{WebUtility.HtmlEncode(component.Path)}\">";
     }
 }

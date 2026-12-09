@@ -11,7 +11,8 @@ internal class Component : IReactComponent
     public RenderingMode RenderingMode { get; }
     public ContainerOptions? ContainerOptions { get; }
 
-    public Component(string path, object? props = null, RenderingMode renderingMode = RenderingMode.ClientAndServer, ContainerOptions? container = null)
+    public Component(string path, object? props = null, RenderingMode renderingMode = RenderingMode.ClientAndServer, 
+        ContainerOptions? container = null)
     {
         Path = path;
         Props = props;
