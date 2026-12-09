@@ -268,8 +268,8 @@ public class ReactService : IReactService
     
     private void Register(Component component)
     {
-        if (component.ContainerOptions?.Id != null && Components.Any(x => x.ContainerId == component.ContainerOptions.Id))
-            throw new InvalidOperationException($"Duplicate container id '{component.ContainerOptions.Id}'.");
+        if (Components.Any(x => x.ContainerId == component.ContainerId))
+            throw new InvalidOperationException($"Duplicate container id '{component.ContainerId}'.");
         Components.Add(component);
     }
 
